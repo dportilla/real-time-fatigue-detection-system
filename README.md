@@ -34,7 +34,7 @@ All analysis is performed in real time using classical computer vision logic.
 ## Project Structure
 
 ```
-detector-de-fatiga/
+real-time-visual-fatigue-detection-system/
 ├── main.py              # Entry point and video loop
 ├── detector.py          # Face detection and landmark extraction
 ├── hand_detector.py     # Hand landmark detection (optional feature)
@@ -44,14 +44,22 @@ detector-de-fatiga/
 └── README.md           # This file
 ```
 
+### Requirements
+
+This project uses MediaPipe, which has specific Python version support requirements:
+
+- Python **3.9, 3.10, or 3.11** are recommended for reliable installation and compatibility.
+- Python **3.12+** may not have prebuilt MediaPipe packages available for your system and could fail to install.
+
+Please ensure your virtual environment uses one of the supported Python versions before installing dependencies.
+
 ## Installation
 
 1. **Clone or download this project**
 
-2. **Install Python 3.10+** (if not already installed)
+2. **Install Python 3.10 (Recomended)** (if not already installed)
 
    - Download from: https://www.python.org/downloads/
-     Note: Python 3.12+ is not compatible with MediaPipe.
 
 3. Create a virtual environment (recommended)
 4. Install the requirements

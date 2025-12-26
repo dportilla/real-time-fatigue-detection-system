@@ -1,7 +1,6 @@
 """
 Real-Time Visual Fatigue Detection System
 
-CS50 Final Project
 Author: David Portilla
 
 This application monitors eye activity through a webcam to detect signs of fatigue.
@@ -82,7 +81,7 @@ def draw_overlay(frame, results):
     cv2.putText(frame, blink_text, (10, 65),
                 cv2.FONT_HERSHEY_SIMPLEX, FONT_SCALE, blink_color, FONT_THICKNESS)
 
-    # Display blink detection state (for CS50 demonstration)
+    # Display blink detection state
     # Shows the state machine status
     state_text = f"State: {blink_state}"
     cv2.putText(frame, state_text, (10, 100),
@@ -140,23 +139,25 @@ def main():
     """
     print("=" * 70)
     print("  Real-Time Visual Fatigue Detection System")
-    print("  CS50 Final Project - Enhanced Blink Detection")
+    print("  Enhanced Blink Detection")
     print("=" * 70)
     print("\nDetection Parameters:")
     print(f"  EAR Threshold: {EAR_THRESHOLD}")
     print(f"  EAR Smoothing Window: {EAR_SMOOTHING_FRAMES} frames")
     print(f"  Blink Min Duration: {BLINK_MIN_FRAMES} frames")
     print(f"  Blink Max Duration: {BLINK_MAX_FRAMES} frames")
-    print(f"  Fatigue Threshold: {FATIGUE_THRESHOLD_FRAMES} frames (~{FATIGUE_THRESHOLD_FRAMES/30:.1f}s)")
+    print(f"  Fatigue Threshold: {FATIGUE_THRESHOLD_FRAMES}")
+    print(f"  Frames (~{FATIGUE_THRESHOLD_FRAMES/30:.1f}s)")
     print("\nFeatures:")
-    print("  ✓ Moving average EAR smoothing (reduces noise)")
-    print("  ✓ State machine blink detection (reduces false positives)")
-    print("  ✓ Duration-based validation (separates blinks from fatigue)")
-    print("  ✓ Face mesh visualization (468 landmarks)")
-    print("  ✓ Hand tracking (optional, if hands visible)")
+    print("  Moving average EAR smoothing (reduces noise)")
+    print("  State machine blink detection (reduces false positives)")
+    print("  Duration-based validation (separates blinks from fatigue)")
+    print("  Face mesh visualization (468 landmarks)")
+    print("  Hand tracking (optional, if hands visible)")
     print("\nControls:")
     print("  - Press 'q' to quit")
     print("  - Press 'r' to reset counters")
+    print("  - Press 'm' to toggle camera/landmarks mode")
     print("\nStarting webcam...")
     print("=" * 70)
 
@@ -184,11 +185,11 @@ def main():
 
     print("✓ System ready! Look at the camera.\n")
     print("Active Visualizations:")
-    print("  → Face mesh (468 landmarks - gray dots)")
-    print("  → Eye contours (yellow/green with hull)")
-    print("  → Hand landmarks (if hands visible)")
-    print("  → Real-time metrics overlay")
-    print("  → State machine status (for debugging)\n")
+    print("  Face mesh (468 landmarks - gray dots)")
+    print("  Eye contours (yellow/green with hull)")
+    print("  Hand landmarks (if hands visible)")
+    print("  Real-time metrics overlay")
+    print("  State machine status (for debugging)\n")
 
     # Display mode toggle (default: landmarks-only)
     show_camera = False
@@ -278,12 +279,11 @@ def main():
     # Lower rates may indicate fatigue or concentration
     if stats['blink_rate_per_minute'] > 0:
         if stats['blink_rate_per_minute'] < 10:
-            print("\n  ⚠️  Low blink rate detected - possible fatigue or concentration")
+            print("\n  Low blink rate detected - possible fatigue or concentration")
         elif stats['blink_rate_per_minute'] > 25:
-            print("\n  ℹ️  High blink rate - normal for conversation or eye strain")
+            print("\n  High blink rate - normal for conversation or eye strain")
         else:
-            print("\n  ✓  Normal blink rate - alert state")
-
+            print("\n  Normal blink rate - alert state")
     print("\n  Thank you for using the Fatigue Detection System!")
     print("=" * 70)
 

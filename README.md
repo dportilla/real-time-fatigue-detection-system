@@ -122,4 +122,10 @@ python main.py
 
 **CS50 Introduction to Computer Science**
 
-2025
+**Viña del Mar, Chile**
+
+**Github: dportilla**
+
+**EDX: dportilla987897**
+
+**26 December 2025**
